@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScopeTech</title>
+    <!-- OG / SEO Meta Tags -->
+    <meta name="description" content="Ecossistema completo mapeando as 5 ramificações mais estratégicas da tecnologia: roadmaps, salários regionais, certificações e referências validadas.">
+    <meta property="og:title" content="ScopeTech — Master Plan da Computação 2026">
+    <meta property="og:description" content="Roadmaps de carreira, análise salarial regional e certificações recomendadas das 5 áreas mais valorizadas em tecnologia. Edição 2026.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630/17153b/c8acdf?text=ScopeTech+%E2%80%94+Master+Plan+da+Computa%C3%A7%C3%A3o+2026">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ScopeTech — Master Plan da Computação 2026">
+    <meta name="twitter:description" content="Roadmaps, salários e certificações das 5 áreas mais valiosas em tecnologia.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='16' fill='%23c8acdf' font-family='sans-serif' font-weight='bold'>⌘</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'base-deep': '#17153b',
+                        'base-card': '#211c47',
+                        'base-accent-1': '#433d8b',
+                        'base-accent-2': '#c8acdf',
+                        'base-text-deep': '#2e236c',
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .tab-active { background-color: #0b0f19 !important; color: #f8fafc !important; border-color: #c8acdf !important; box-shadow: 0 10px 25px -5px rgba(200, 172, 223, 0.15); }
+        .tab-active svg { stroke: #c8acdf !important; fill: rgba(200, 172, 223, 0.1) !important; }
+        .region-active { background-color: #c8acdf !important; color: #2e236c !important; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .region-btn-style { padding: 0.5rem 0.75rem; border-radius: 0.75rem; color: #94a3b8; background-color: transparent; transition: all 0.2s; }
+        .region-btn-style:hover:not(.region-active) { color: #e2e8f0; background-color: rgba(255,255,255,0.05); }
+        /* Fade animation for tab content */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .tab-fade { animation: fadeInUp 0.3s ease forwards; }
+        /* Tool chip */
+        .tool-chip { display: inline-block; font-size: 0.65rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(200,172,223,0.1); color: #c8acdf; border: 1px solid rgba(200,172,223,0.2); margin: 2px; }
+        /* Stat card counter */
+        .stat-num { font-variant-numeric: tabular-nums; }
+    </style>
+</head>
+<body class="bg-base-deep text-slate-100 antialiased min-h-screen flex flex-col scroll-smooth">
+
+    <!-- HEADER -->
+    <header class="bg-slate-950/80 border-b border-slate-800 sticky top-0 z-50 shadow-lg backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="relative w-11 h-11 flex-shrink-0">
+                    <!-- Outer glow ring -->
+                    <div class="absolute inset-0 rounded-2xl bg-gradient-to-tr from-[#433d8b] to-[#c8acdf] opacity-30 blur-sm scale-110"></div>
+                    <!-- Main icon box -->
+                    <div class="relative w-11 h-11 bg-gradient-to-tr from-[#2e236c] via-[#433d8b] to-[#6c5fc7] rounded-2xl flex items-center justify-center shadow-lg shadow-[#c8acdf]/20 border border-[#c8acdf]/20">
+                        <!-- Inner highlight -->
+                        <div class="absolute inset-0 rounded-2xl bg-gradient-to-b from-white/10 to-transparent"></div>
+                        <span class="relative text-[#c8acdf] font-bold text-xl leading-none select-none" style="text-shadow: 0 0 12px rgba(200,172,223,0.6);">⌘</span>
+                    </div>
+                </div>
+                <div class="flex flex-col leading-none">
+                    <span class="font-extrabold text-lg text-white tracking-tight leading-tight">Scope<span class="text-base-accent-2">Tech</span></span>
+                </div>
+            </div>
+            <nav class="hidden md:flex space-x-10 text-sm font-semibold text-slate-300">
+                <a href="#roadmaps" onclick="navScrollTo('roadmaps',event)" class="hover:text-base-accent-2 transition-colors">Trilhas de Carreira</a>
+                <a href="#mercado" onclick="navScrollTo('mercado',event)" class="hover:text-base-accent-2 transition-colors">Análise de Mercado</a>
+                <a href="#comparativo" onclick="navScrollTo('comparativo',event)" class="hover:text-base-accent-2 transition-colors">Comparativo</a>
+                <a href="#referencias" onclick="navScrollTo('referencias',event)" class="hover:text-base-accent-2 transition-colors">Referências</a>
+            </nav>
+            <div class="flex items-center gap-5">
+                <a href="https://www.linkedin.com/in/jo%C3%A3osummers/" target="_blank" class="text-slate-400 hover:text-base-accent-2 transition-colors" title="LinkedIn">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
+                <a href="https://github.com/joaorizzo0112" target="_blank" class="text-slate-400 hover:text-white transition-colors" title="GitHub">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden text-slate-400 hover:text-white transition-colors" aria-label="Abrir menu">
+                    <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-slate-950/95 backdrop-blur-md px-6 py-4 space-y-1">
+            <a href="#roadmaps" onclick="navScrollTo('roadmaps',event);toggleMobileMenu()" class="block text-sm font-semibold text-slate-300 hover:text-base-accent-2 transition-colors py-2">Trilhas de Carreira</a>
+            <a href="#mercado" onclick="navScrollTo('mercado',event);toggleMobileMenu()" class="block text-sm font-semibold text-slate-300 hover:text-base-accent-2 transition-colors py-2">Análise de Mercado</a>
+            <a href="#comparativo" onclick="navScrollTo('comparativo',event);toggleMobileMenu()" class="block text-sm font-semibold text-slate-300 hover:text-base-accent-2 transition-colors py-2">Comparativo</a>
+            <a href="#referencias" onclick="navScrollTo('referencias',event);toggleMobileMenu()" class="block text-sm font-semibold text-slate-300 hover:text-base-accent-2 transition-colors py-2">Referências</a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="bg-gradient-to-b from-slate-950 via-slate-950 to-base-deep pt-16 pb-12 px-4 border-b border-slate-800">
+        <div class="max-w-5xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 mb-6">
+                <span class="bg-slate-900 text-slate-300 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow-inner">Análise de Dados Consolidada</span>
+                <span class="bg-[#c8acdf]/10 text-base-accent-2 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow-inner">Edição Atualizada 2026</span>
+            </div>
+            <h1 class="text-4xl sm:text-6xl font-extrabold text-slate-50 tracking-tight mb-6 leading-tight">
+                Master Plan da <span class="bg-clip-text text-transparent bg-gradient-to-r from-base-accent-2 to-base-accent-1">Computação</span>
+            </h1>
+            <p class="text-base sm:text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed font-medium">
+                Um ecossistema completo mapeando as 5 ramificações mais valiosas e estratégicas da tecnologia. Avalie roadmaps de evolução contínua, projete o equilíbrio de competências técnicas e filtre remunerações reais baseadas na localização geográfica.
+            </p>
+        </div>
+    </section>
+
+    <!-- STATS STRIP -->
+    <section class="bg-slate-950/60 border-b border-slate-800 py-8 px-4">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            <div class="flex flex-col items-center text-center p-4 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-base-accent-2/40 transition-colors">
+                <span class="stat-num text-2xl font-extrabold text-base-accent-2">5</span>
+                <span class="text-xs text-slate-400 font-medium mt-1">Áreas mapeadas</span>
+            </div>
+            <div class="flex flex-col items-center text-center p-4 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-base-accent-2/40 transition-colors">
+                <span class="stat-num text-2xl font-extrabold text-base-accent-2">84%</span>
+                <span class="text-xs text-slate-400 font-medium mt-1">Devs usando IA (SO 2025)</span>
+            </div>
+            <div class="flex flex-col items-center text-center p-4 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-base-accent-2/40 transition-colors">
+                <span class="stat-num text-2xl font-extrabold text-base-accent-2">USD 18k</span>
+                <span class="text-xs text-slate-400 font-medium mt-1">Teto global Sênior/mês</span>
+            </div>
+            <div class="flex flex-col items-center text-center p-4 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-base-accent-2/40 transition-colors">
+                <span class="stat-num text-2xl font-extrabold text-base-accent-2">22k+</span>
+                <span class="text-xs text-slate-400 font-medium mt-1">Incidentes cyber (DBIR 2025)</span>
+            </div>
+            <div class="flex flex-col items-center text-center p-4 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-base-accent-2/40 transition-colors col-span-2 sm:col-span-1">
+                <span class="stat-num text-2xl font-extrabold text-base-accent-2">+38</span>
+                <span class="text-xs text-slate-400 font-medium mt-1">Referências validadas</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main id="roadmaps" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12" style="scroll-margin-top: 88px;">
+
+        <!-- TABS -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-10">
+            <button onclick="switchTab('software')" id="tab-software" class="tab-btn flex flex-col items-center justify-center p-5 bg-slate-900/60 border border-slate-800 rounded-2xl transition-all hover:border-base-accent-2 hover:shadow-2xl hover:shadow-[#c8acdf]/10 group tab-active">
+                <div class="p-3 rounded-xl bg-slate-950 group-hover:bg-[#c8acdf]/10 transition-colors mb-3">
+                    <svg class="w-6 h-6 text-slate-400 group-hover:text-base-accent-2 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                </div>
+                <span class="text-xs font-bold tracking-wider uppercase text-center block">Dev. Software</span>
+            </button>
+            <button onclick="switchTab('ia')" id="tab-ia" class="tab-btn flex flex-col items-center justify-center p-5 bg-slate-900/60 border border-slate-800 rounded-2xl transition-all hover:border-base-accent-2 hover:shadow-2xl hover:shadow-[#c8acdf]/10 group">
+                <div class="p-3 rounded-xl bg-slate-950 group-hover:bg-[#c8acdf]/10 transition-colors mb-3">
+                    <svg class="w-6 h-6 text-slate-400 group-hover:text-base-accent-2 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                </div>
+                <span class="text-xs font-bold tracking-wider uppercase text-center block">IA & ML</span>
+            </button>
+            <button onclick="switchTab('dados')" id="tab-dados" class="tab-btn flex flex-col items-center justify-center p-5 bg-slate-900/60 border border-slate-800 rounded-2xl transition-all hover:border-base-accent-2 hover:shadow-2xl hover:shadow-[#c8acdf]/10 group">
+                <div class="p-3 rounded-xl bg-slate-950 group-hover:bg-[#c8acdf]/10 transition-colors mb-3">
+                    <svg class="w-6 h-6 text-slate-400 group-hover:text-base-accent-2 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                </div>
+                <span class="text-xs font-bold tracking-wider uppercase text-center block">Data Science</span>
+            </button>
+            <button onclick="switchTab('cyber')" id="tab-cyber" class="tab-btn flex flex-col items-center justify-center p-5 bg-slate-900/60 border border-slate-800 rounded-2xl transition-all hover:border-base-accent-2 hover:shadow-2xl hover:shadow-[#c8acdf]/10 group">
+                <div class="p-3 rounded-xl bg-slate-950 group-hover:bg-[#c8acdf]/10 transition-colors mb-3">
+                    <svg class="w-6 h-6 text-slate-400 group-hover:text-base-accent-2 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </div>
+                <span class="text-xs font-bold tracking-wider uppercase text-center block">Cybersecurity</span>
+            </button>
+            <button onclick="switchTab('redes')" id="tab-redes" class="tab-btn flex flex-col items-center justify-center p-5 bg-slate-900/60 border border-slate-800 rounded-2xl transition-all hover:border-base-accent-2 hover:shadow-2xl hover:shadow-[#c8acdf]/10 group">
+                <div class="p-3 rounded-xl bg-slate-950 group-hover:bg-[#c8acdf]/10 transition-colors mb-3">
+                    <svg class="w-6 h-6 text-slate-400 group-hover:text-base-accent-2 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+                </div>
+                <span class="text-xs font-bold tracking-wider uppercase text-center block">Cloud & Redes</span>
+            </button>
+        </div>
+
+        <!-- CONTENT GRID -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- LEFT: ROADMAP -->
+            <div id="roadmap-card" class="lg:col-span-7 bg-slate-900/60 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm">
+                <div class="mb-8 border-b border-slate-800 pb-6">
+                    <h2 id="area-title" class="text-3xl font-extrabold text-slate-50 tracking-tight mb-2">Desenvolvimento de Software</h2>
+                    <p id="area-subtitle" class="text-sm text-slate-300 font-medium leading-relaxed">Construção de sistemas corporativos robustos, aplicações nativas/híbridas e arquiteturas de back-end altamente escaláveis.</p>
+                </div>
+                <div class="relative border-l-2 border-slate-800 ml-4 space-y-10">
+                    <!-- Fase 01 -->
+                    <div class="relative pl-8 group">
+                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 bg-base-accent-2 rounded-full ring-4 ring-[#c8acdf]/10 transition-all group-hover:scale-110"></div>
+                        <div class="flex items-center gap-3 mb-1">
+                            <span class="text-[10px] uppercase font-bold tracking-widest text-[#2e236c] bg-base-accent-2 px-2 py-0.5 rounded-md">Fase 01</span>
+                            <span id="time-iniciante" class="text-[10px] text-slate-500 font-semibold">~4–6 meses</span>
+                        </div>
+                        <h4 class="font-bold text-slate-100 text-lg mt-1 mb-1.5">Iniciante / Fundamentos</h4>
+                        <p id="rm-iniciante" class="text-sm text-slate-300 leading-relaxed font-medium mb-3">Lógica de programação pura, algoritmos assíncronos, estruturas de dados básicas (matrizes, filas, pilhas), HTML5, CSS3 estruturado, JavaScript Moderno (ES6+) e controle de versão estrito utilizando Git e fluxos de repositórios no GitHub.</p>
+                        <div id="tools-iniciante" class="flex flex-wrap gap-1"></div>
+                    </div>
+                    <!-- Fase 02 -->
+                    <div class="relative pl-8 group">
+                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 bg-base-accent-2 rounded-full ring-4 ring-[#c8acdf]/10 transition-all group-hover:scale-110"></div>
+                        <div class="flex items-center gap-3 mb-1">
+                            <span class="text-[10px] uppercase font-bold tracking-widest text-slate-400 bg-slate-800 px-2 py-0.5 rounded-md">Fase 02</span>
+                            <span id="time-junior" class="text-[10px] text-slate-500 font-semibold">~8–12 meses</span>
+                        </div>
+                        <h4 class="font-bold text-slate-100 text-lg mt-1 mb-1.5">Desenvolvedor Júnior</h4>
+                        <p id="rm-junior" class="text-sm text-slate-300 leading-relaxed font-medium mb-3">Programação Orientada a Objetos (POO) avançada utilizando ecossistemas sólidos como Java ou Python, Engenharia de Software fundamental, bancos de dados relacionais (SQL), modelagem de tabelas e construção/consumo de APIs RESTful baseadas em JSON.</p>
+                        <div id="tools-junior" class="flex flex-wrap gap-1"></div>
+                    </div>
+                    <!-- Fase 03 -->
+                    <div class="relative pl-8 group">
+                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 bg-base-accent-2 rounded-full ring-4 ring-[#c8acdf]/10 transition-all group-hover:scale-110"></div>
+                        <div class="flex items-center gap-3 mb-1">
+                            <span class="text-[10px] uppercase font-bold tracking-widest text-slate-400 bg-slate-800 px-2 py-0.5 rounded-md">Fase 03</span>
+                            <span id="time-pleno" class="text-[10px] text-slate-500 font-semibold">~12–18 meses</span>
+                        </div>
+                        <h4 class="font-bold text-slate-100 text-lg mt-1 mb-1.5">Desenvolvedor Pleno</h4>
+                        <p id="rm-pleno" class="text-sm text-slate-300 leading-relaxed font-medium mb-3">Arquiteturas modernas de mercado (Clean Architecture, padrões SOLID), Padrões de Projeto (Design Patterns estruturais/comportamentais), ecossistemas NoSQL, automação completa de testes (Unitários e Integration), segurança em APIs e esteiras CI/CD.</p>
+                        <div id="tools-pleno" class="flex flex-wrap gap-1"></div>
+                    </div>
+                    <!-- Fase 04 -->
+                    <div class="relative pl-8 group">
+                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 bg-base-accent-2 rounded-full ring-4 ring-[#c8acdf]/10 transition-all group-hover:scale-110"></div>
+                        <div class="flex items-center gap-3 mb-1">
+                            <span class="text-[10px] uppercase font-bold tracking-widest text-slate-400 bg-slate-800 px-2 py-0.5 rounded-md">Fase 04</span>
+                            <span id="time-senior" class="text-[10px] text-slate-500 font-semibold">~18–24 meses</span>
+                        </div>
+                        <h4 class="font-bold text-slate-100 text-lg mt-1 mb-1.5">Engenheiro de Software Sênior</h4>
+                        <p id="rm-senior" class="text-sm text-slate-300 leading-relaxed font-medium mb-3">System Design estrutural de alta escalabilidade, microsserviços distribuídos tolerantes a falhas, mensageria orientada a eventos (Kafka/RabbitMQ), otimização profunda de performance de queries/memória, criptografia defensiva em trânsito e liderança técnica.</p>
+                        <div id="tools-senior" class="flex flex-wrap gap-1"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: CHARTS + CERTIFICATIONS -->
+            <div id="mercado" class="lg:col-span-5 space-y-6" style="scroll-margin-top: 88px;">
+                <!-- Região -->
+                <div class="bg-gradient-to-br from-slate-900/80 to-slate-950/60 border border-slate-700/50 rounded-3xl p-6 sm:p-8 shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-base font-bold text-slate-100 tracking-tight">Região Econômica</h3>
+                        <span class="text-xs text-slate-400 font-medium">Comparador Regional</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 bg-slate-950/40 p-2 rounded-2xl shadow-inner backdrop-blur-sm border border-slate-800/50">
+                        <button onclick="switchRegion('nordeste')" id="reg-nordeste" class="region-btn region-btn-style text-sm font-semibold">Norte/NE</button>
+                        <button onclick="switchRegion('sudeste')" id="reg-sudeste" class="region-btn region-btn-style region-active shadow-md text-sm font-semibold">Sul/Sudeste</button>
+                        <button onclick="switchRegion('global')" id="reg-global" class="region-btn region-btn-style text-sm font-semibold">Global (Remoto)</button>
+                    </div>
+                </div>
+                <!-- Salários -->
+                <div class="bg-slate-900/60 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="mb-6">
+                        <h3 class="text-lg font-bold text-slate-50 tracking-tight">Faixas Remuneratórias</h3>
+                        <p id="salary-subtitle" class="text-xs text-slate-400 font-medium mt-1">Média salarial estimada por nível de senioridade (R$/mês)</p>
+                    </div>
+                    <div class="h-60 relative flex items-center justify-center">
+                        <canvas id="salaryChart"></canvas>
+                    </div>
+                </div>
+                <!-- Certificações -->
+                <div class="bg-slate-900/60 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center gap-2 mb-5">
+                        <svg class="w-4 h-4 text-base-accent-2 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+                        <h3 class="text-sm font-bold text-slate-50 tracking-tight">Certificações Recomendadas</h3>
+                    </div>
+                    <div id="certifications-list" class="space-y-3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- COMPARATIVO ENTRE ÁREAS -->
+        <section id="comparativo" class="mt-24 pt-12 border-t border-slate-800" style="scroll-margin-top: 88px;">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold text-slate-50 tracking-tight mb-2">Comparativo Entre Áreas</h2>
+                <p class="text-sm text-slate-300 max-w-xl font-medium">Análise comparativa das 5 áreas por salário, demanda de mercado, nível de dificuldade e tempo de formação estimado.</p>
+            </div>
+            <div class="overflow-x-auto rounded-2xl border border-slate-800">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="bg-slate-900/80 border-b border-slate-800">
+                            <th class="text-left px-5 py-4 text-xs font-extrabold text-slate-400 uppercase tracking-widest">Área</th>
+                            <th class="text-center px-5 py-4 text-xs font-extrabold text-slate-400 uppercase tracking-widest">Salário Médio BR</th>
+                            <th class="text-center px-5 py-4 text-xs font-extrabold text-slate-400 uppercase tracking-widest">Vagas Abertas BR</th>
+                            <th class="text-center px-5 py-4 text-xs font-extrabold text-slate-400 uppercase tracking-widest">Dificuldade</th>
+                            <th class="text-center px-5 py-4 text-xs font-extrabold text-slate-400 uppercase tracking-widest">Tempo médio</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-slate-800/60 hover:bg-slate-900/40 transition-colors">
+                            <td class="px-5 py-4 font-semibold text-slate-100"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-base-accent-2 flex-shrink-0"></span>Dev. Software</div></td>
+                            <td class="px-5 py-4 text-center font-bold text-base-accent-2">R$ 10.250</td>
+                            <td class="px-5 py-4 text-center"><span class="text-xs font-bold px-2 py-1 rounded-full bg-base-accent-2/10 text-base-accent-2 border border-base-accent-2/20">~75.000 vagas</span></td>
+                            <td class="px-5 py-4 text-center"><span class="text-xs font-bold px-2 py-1 rounded-full bg-orange-500/10 text-orange-400 border border-orange-500/20">Alta</span></td>
+                            <td class="px-5 py-4 text-center text-slate-300 font-medium">20–30 meses</td>
+                        </tr>
+                        <tr class="border-b border-slate-800/60 hover:bg-slate-900/40 transition-colors">
+                            <td class="px-5 py-4 font-semibold text-slate-100"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-purple-400 flex-shrink-0"></span>IA & ML</div></td>
+                            <td class="px-5 py-4 text-center font-bold text-base-accent-2">R$ 12.250</td>
+                            <td class="px-5 py-4 text-center"><span class="text-xs font-bold px-2 py-1 rounded-full bg-base-accent-2/10 text-base-accent-2 border border-base-accent-2/20">~30.000 vagas</span></td>
+                            <td class="px-5 py-4 text-center"><span class="text-xs font-bold px-2 py-1 rounded-full bg-red-500/10 text-red-400 border border-red-500/20">Muito Alta</span></td>
+                            <td class="px-5 py-4 text-center text-slate-300 font-medium">30–50 meses</td>
+                        </tr>
+                        <tr class="border-b border-slate-800/60 hover:bg-slate-900/40 transition-colors">
+                            <td class="px-5 py-4 font-semibold text-slate-100"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-blue-400 flex-shrink-0"></span>Data Science</div></td>
+                            <td class="px-5 py-4 text-center font-bold text-base-accent-2">R$ 9.250</td>
+                            <td class="px-5 py-4 text-center"><span class="text-xs font-bold px-2 py-1 rounded-full bg-base-accent-2/10 text-base-accent-2 border border-base-accent-2/20">~40.000 vagas</span></td>
+                            <td class="px-5 py-4 text-center"><span class="text-xs font-bold px-2 py-1 rounded-full bg-orange-500/10 text-orange-400 border border-orange-500/20">Alta</span></td>
+                            <td class="px-5 py-4 text-center text-slate-300 font-medium">20–36 meses</td>
+                        </tr>
+                        <tr class="border-b border-slate-800/60 hover:bg-slate-900/40 transition-colors">
+                            <td class="px-5 py-4 font-semibold text-slate-100"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-green-400 flex-shrink-0"></span>Cybersecurity</div></td>
+                            <td class="px-5 py-4 text-center font-bold text-base-accent-2">R$ 9.400</td>
+                            <td class="px-5 py-4 text-center"><span class="text-xs font-bold px-2 py-1 rounded-full bg-base-accent-2/10 text-base-accent-2 border border-base-accent-2/20">~48.000 vagas</span></td>
+                            <td class="px-5 py-4 text-center"><span class="text-xs font-bold px-2 py-1 rounded-full bg-red-500/10 text-red-400 border border-red-500/20">Muito Alta</span></td>
+                            <td class="px-5 py-4 text-center text-slate-300 font-medium">25–40 meses</td>
+                        </tr>
+                        <tr class="hover:bg-slate-900/40 transition-colors">
+                            <td class="px-5 py-4 font-semibold text-slate-100"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-sky-400 flex-shrink-0"></span>Cloud & Redes</div></td>
+                            <td class="px-5 py-4 text-center font-bold text-base-accent-2">R$ 8.850</td>
+                            <td class="px-5 py-4 text-center"><span class="text-xs font-bold px-2 py-1 rounded-full bg-base-accent-2/10 text-base-accent-2 border border-base-accent-2/20">~55.000 vagas</span></td>
+                            <td class="px-5 py-4 text-center"><span class="text-xs font-bold px-2 py-1 rounded-full bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">Média-Alta</span></td>
+                            <td class="px-5 py-4 text-center text-slate-300 font-medium">20–30 meses</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-xs text-slate-500 mt-3 font-medium">* Salários baseados na média nacional (Norte/NE + Sul/Sudeste) para nível Pleno no Brasil. Vagas estimadas considerando LinkedIn, Gupy, Indeed e Catho. Cybersecurity com déficit estrutural de ~140k profissionais (IDC/ISC2). Tempo de formação com dedicação de 1–2h diárias.</p>
+        </section>
+
+        <!-- REFERÊNCIAS -->
+        <section id="referencias" class="mt-24 pt-12 border-t border-slate-800" style="scroll-margin-top: 88px;">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-50 tracking-tight mb-2">Base de Validação & Evidências</h2>
+                    <p class="text-sm text-slate-300 max-w-xl font-medium">Artigos, censos e relatórios científicos oficiais que comprovam e fundamentam o roadmap selecionado.</p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="scrollCarousel(-1)" class="w-11 h-11 border border-slate-800 rounded-xl bg-slate-900/60 flex items-center justify-center text-slate-400 hover:bg-slate-900 hover:border-base-accent-2 hover:text-base-accent-2 transition-all shadow-md font-bold text-lg">←</button>
+                    <button onclick="scrollCarousel(1)" class="w-11 h-11 border border-slate-800 rounded-xl bg-slate-900/60 flex items-center justify-center text-slate-400 hover:bg-slate-900 hover:border-base-accent-2 hover:text-base-accent-2 transition-all shadow-md font-bold text-lg">→</button>
+                </div>
+            </div>
+            <div class="relative">
+                <div id="references-track" class="flex overflow-x-auto gap-6 snap-x snap-mandatory no-scrollbar pb-4 scroll-smooth"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CTA SECTION -->
+    <section class="bg-gradient-to-b from-base-deep to-slate-950 border-t border-slate-800 py-20 px-4 mt-12">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 mb-6">
+                <span class="w-2 h-2 rounded-full bg-base-accent-2 animate-pulse"></span>
+                <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Próximos Passos</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-50 tracking-tight mb-4">
+                Pronto para escolher sua trilha?
+            </h2>
+            <p class="text-slate-300 text-base max-w-2xl mx-auto mb-10 leading-relaxed font-medium">
+                Escolha a área que mais se alinha com seus objetivos, monte seu plano de estudos e use as referências desta página como base. Conexões e networking fazem toda a diferença — vamos conversar.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="https://www.linkedin.com/in/jo%C3%A3osummers/" target="_blank"
+                   class="inline-flex items-center gap-3 bg-base-accent-2 hover:bg-[#dcc8f0] text-[#2e236c] font-extrabold px-7 py-3.5 rounded-2xl transition-all shadow-lg shadow-[#c8acdf]/20 hover:shadow-[#c8acdf]/30 hover:-translate-y-0.5">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    Conectar no LinkedIn
+                </a>
+                <a href="https://github.com/joaorizzo0112" target="_blank"
+                   class="inline-flex items-center gap-3 bg-slate-800 hover:bg-slate-700 text-slate-100 font-extrabold px-7 py-3.5 rounded-2xl transition-all border border-slate-700 hover:border-slate-600 hover:-translate-y-0.5">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    Ver GitHub
+                </a>
+                <a href="#roadmaps"
+                   class="inline-flex items-center gap-2 text-slate-400 hover:text-base-accent-2 font-semibold text-sm transition-colors">
+                    Explorar trilhas novamente
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER REMOVED -->
+    <footer class="bg-slate-950 text-slate-400 text-xs py-12 border-t border-slate-800" style="display:none">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="text-center md:text-left">
+                <div class="flex items-center justify-center md:justify-start gap-2 mb-2">
+                    <div class="bg-gradient-to-tr from-[#433d8b] to-[#c8acdf] text-[#2e236c] w-8 h-8 flex items-center justify-center rounded-lg font-bold text-sm shadow-md shadow-[#c8acdf]/10">⌘</div>
+                    <span class="font-bold text-sm text-white tracking-tight ml-1">Scope Tech</span>
+                </div>
+                <p class="font-medium text-slate-500">Mapeamento dinâmico de arquiteturas de sistemas, algoritmos e dados de mercado.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center gap-6">
+                <div class="text-center sm:text-right">
+                    <p class="text-slate-500 text-xs font-medium">Projeto idealizado e desenvolvido por</p>
+                    <p class="text-white font-semibold text-sm tracking-tight">João Summers</p>
+                </div>
+                <div class="hidden sm:block h-8 w-px bg-slate-800"></div>
+                <div class="flex items-center gap-3">
+                    <a href="https://www.linkedin.com/in/jo%C3%A3osummers/" target="_blank" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white hover:border-base-accent-2 px-4 py-2 rounded-xl transition-all font-medium text-xs shadow-sm hover:shadow-[#c8acdf]/10">
+                        <svg class="w-4 h-4 fill-current text-base-accent-2" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        LinkedIn
+                    </a>
+                    <a href="https://github.com/joaorizzo0112" target="_blank" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-50 px-4 py-2 rounded-xl transition-all font-medium text-xs shadow-sm">
+                        <svg class="w-4 h-4 fill-current text-white" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let activeCategory = 'software';
+        let activeRegion = 'sudeste';
+
+        const dataMaster = {
+            software: {
+                title: "Desenvolvimento de Software",
+                subtitle: "Construção de sistemas corporativos robustos, aplicações nativas/híbridas e arquiteturas de back-end altamente escaláveis.",
+                roadmap: {
+                    iniciante: "Lógica de programação pura, algoritmos assíncronos, estruturas de dados básicas (matrizes, filas, pilhas), HTML5, CSS3 estruturado, JavaScript Moderno (ES6+) e controle de versão estrito utilizando Git e fluxos de repositórios no GitHub.",
+                    junior: "Programação Orientada a Objetos (POO) avançada utilizando ecossistemas sólidos como Java ou Python, Engenharia de Software fundamental, bancos de dados relacionais (SQL), modelagem de tabelas e construção/consumo de APIs RESTful baseadas em JSON.",
+                    pleno: "Arquiteturas modernas de mercado (Clean Architecture, padrões SOLID), Padrões de Projeto (Design Patterns estruturais/comportamentais), ecossistemas NoSQL, automação completa de testes (Unitários e Integration), segurança em APIs e esteiras CI/CD.",
+                    senior: "System Design estrutural de alta escalabilidade, microsserviços distribuídos tolerantes a falhas, mensageria orientada a eventos (Kafka/RabbitMQ), otimização profunda de performance de queries/memória, criptografia defensiva em trânsito e liderança técnica."
+                },
+                timeEstimates: ["~4–6 meses", "~8–12 meses", "~12–18 meses", "~18–24 meses"],
+                tools: {
+                    iniciante: ["Git","GitHub","HTML5","CSS3","JavaScript","VS Code"],
+                    junior: ["Java","Python","SQL","REST APIs","Postman","Spring Boot"],
+                    pleno: ["Docker","CI/CD","MongoDB","Jest","Node.js","GitHub Actions"],
+                    senior: ["Kubernetes","Kafka","Redis","AWS/GCP","Terraform","System Design"]
+                },
+                certifications: [
+                    { name: "AWS Solutions Architect Associate", org: "Amazon" },
+                    { name: "Oracle Certified Professional Java SE", org: "Oracle" },
+                    { name: "Google Associate Cloud Engineer", org: "Google" },
+                    { name: "GitHub Actions Certification", org: "GitHub" }
+                ],
+                salaries: { nordeste: [4200, 8500, 15800], sudeste: [6000, 12000, 21000], global: [3500, 7000, 14000] },
+                references: [
+                    { title: "Diretor de TI (CBO 123605)", source: "Salario.com.br", type: "Oficial", text: "Estatísticas reais de remuneração, teto salarial e médias contratuais de lideranças de tecnologia sob o regime CLT no Brasil.", link: "https://www.salario.com.br/profissao/diretor-de-tecnologia-da-informacao-cbo-123605/" },
+                    { title: "Roadmap Back-end Oficial", source: "Roadmap.sh", type: "Diretriz", text: "Trilha completa e canônica recomendada pela indústria para engenharia de servidores.", link: "https://roadmap.sh/backend" },
+                    { title: "Censo de Linguagens", source: "Stack Overflow", type: "Métrica", text: "Pesquisa anual comprovando a alta dominância de JavaScript, Python e Java no mercado mundial.", link: "https://survey.stackoverflow.co/" },
+                    { title: "State of Octoverse", source: "GitHub", type: "Relatório", text: "Dados oficiais do volume de repositórios criados utilizando arquiteturas estruturadas de código.", link: "https://octoverse.github.com/" },
+                    { title: "Clean Architecture Principles", source: "Martin Fowler", type: "Artigo", text: "Análise profunda sobre a separação de conceitos, testabilidade e desacoplamento de software.", link: "https://martinfowler.com/" },
+                    { title: "Evolução dos Microsserviços", source: "TechCrunch", type: "Notícia", text: "Como as grandes empresas de tecnologia escalam plataformas de alta disponibilidade de dados.", link: "https://techcrunch.com/" },
+                    { title: "Ecosystem State 2026", source: "JetBrains", type: "Pesquisa", text: "Mapeamento das ferramentas de desenvolvimento de software e IDEs mais utilizadas.", link: "https://www.jetbrains.com/lp/devecosystem-2025/" },
+                    { title: "Java Development Trends", source: "Oracle Portal", type: "Documentação", text: "A evolução do Java moderno com recursos funcionais e foco em alta concorrência corporativa.", link: "https://www.oracle.com/java/" },
+                    { title: "Software Quality Metrics", source: "IEEE Org", type: "Acadêmico", text: "Normas científicas globais que definem a confiabilidade e escalabilidade de produtos digitais.", link: "https://www.ieee.org/" },
+                    { title: "Levels Tech Salaries Index", source: "Levels.fyi", type: "Remuneração", text: "Mapeamento em tempo real de contratações de engenharia de software no modelo global remoto.", link: "https://www.levels.fyi/" },
+                    { title: "DORA Accelerate Report 2024", source: "DORA Research", type: "Análise", text: "Décima edição com dados de 39.000 profissionais sobre métricas de entrega de software, impacto de IA e engenharia de plataforma.", link: "https://dora.dev/research/2024/dora-report/" },
+                    { title: "Technology Radar", source: "ThoughtWorks", type: "Tendência", text: "Radar semestral de adoção de tecnologias emergentes organizado por quadrantes: Técnicas, Plataformas, Ferramentas e Linguagens.", link: "https://www.thoughtworks.com/en-us/radar" },
+                    { title: "Guia Salarial TI 2026", source: "Robert Half", type: "Mercado", text: "44% das empresas brasileiras planejam ampliar equipes de TI. Aponta Cloud, Ciência de Dados e Dev de Software como competências mais procuradas do mercado.", link: "https://sindpd.org.br/2025/11/12/guia-salarial-areas-ti-vagas-2026/" }
+                ]
+            },
+            ia: {
+                title: "IA & Machine Learning",
+                subtitle: "Matemática avançada aplicada, modelagem estatística preditiva, NLP e arquiteturas de redes neurais profundas.",
+                roadmap: {
+                    iniciante: "Cálculo Diferencial/Integral, Álgebra Linear analítica, Estatística Computacional Descritiva e programação lógica robusta em Python com foco em scripts automatizados e lógica matemática.",
+                    junior: "Análise Exploratória de Dados complexos (EDA), bibliotecas de manipulação massiva (Pandas, NumPy), fundamentos de modelos preditivos estatísticos clássicos (Regressões lineares, Árvores de Decisão do Scikit-Learn) e tratamento de dados brutos.",
+                    pleno: "Deep Learning avançado, Redes Neurais Convolucionais e Recorrentes utilizando ecossistemas modernos (TensorFlow/PyTorch), processamento de linguagem natural (NLP), Visão Computacional de imagens e orquestração de esteiras MLOps estáveis.",
+                    senior: "Arquitetura e treinamento de Large Language Models (LLMs) customizados, engenharia de Fine-Tuning proprietário, otimização hiperparamétrica em clusters distribuídos, governança ética de algoritmos e infraestrutura de inferência massiva em tempo real."
+                },
+                timeEstimates: ["~6–8 meses", "~10–14 meses", "~14–20 meses", "~24–36 meses"],
+                tools: {
+                    iniciante: ["Python","NumPy","Jupyter","Matplotlib","Google Colab"],
+                    junior: ["Pandas","Scikit-learn","Seaborn","SQL","Statsmodels"],
+                    pleno: ["TensorFlow","PyTorch","MLflow","Docker","FastAPI"],
+                    senior: ["LangChain","CUDA","Kubernetes","Ray","Weights & Biases"]
+                },
+                certifications: [
+                    { name: "TensorFlow Developer Certificate", org: "Google" },
+                    { name: "AWS Machine Learning Specialty", org: "Amazon" },
+                    { name: "Deep Learning Specialization", org: "DeepLearning.AI" },
+                    { name: "Professional ML Engineer", org: "Google Cloud" }
+                ],
+                salaries: { nordeste: [5000, 10000, 18500], sudeste: [7200, 14500, 26000], global: [4500, 9000, 18000] },
+                references: [
+                    { title: "Diretor de TI (CBO 123605)", source: "Salario.com.br", type: "Oficial", text: "Estatísticas reais de remuneração, teto salarial e médias contratuais de lideranças de tecnologia sob o regime CLT no Brasil.", link: "https://www.salario.com.br/profissao/diretor-de-tecnologia-da-informacao-cbo-123605/" },
+                    { title: "AI Enterprise Hype Cycle", source: "Gartner", type: "Tendência", text: "Posicionamento estratégico das tecnologias de inteligência artificial generativa em escala corporativa.", link: "https://www.gartner.com/" },
+                    { title: "Global AI Index", source: "Stanford Uni", type: "Acadêmico", text: "Relatório anual documentando o avanço exponencial, investimentos e maturidade técnica dos modelos de IA.", link: "https://aiindex.stanford.edu/" },
+                    { title: "Generative AI Roadmap", source: "MIT Tech Review", type: "Notícia", text: "Diretrizes sobre o impacto de arquiteturas transformer e processamento em borda.", link: "https://www.technologyreview.com/" },
+                    { title: "Large Language Models", source: "OpenAI Blog", type: "Científico", text: "Publicações técnicas fundamentando o ganho de eficiência em redes neurais profundas.", link: "https://openai.com/research" },
+                    { title: "MLOps Production", source: "DeepLearning.AI", type: "Estudo", text: "Estruturação de pipelines automatizados para monitorização de data drift e modelos em produção.", link: "https://www.deeplearning.ai/" },
+                    { title: "Transformer Papers", source: "Google Research", type: "Base", text: "O artigo matemático canônico 'Attention Is All You Need' que revolucionou o processamento NLP.", link: "https://research.google/" },
+                    { title: "State of Machine Learning", source: "Kaggle", type: "Métrica", text: "Dados estatísticos reais sobre os frameworks mais adotados e hardwares utilizados (GPUs).", link: "https://www.kaggle.com/" },
+                    { title: "Transformers Paths", source: "Hugging Face", type: "Diretriz", text: "Documentação prática para fine-tuning, tokenização e otimização de pesos de modelos abertos.", link: "https://huggingface.co/" },
+                    { title: "AI Clusters Scale", source: "NVIDIA Portal", type: "Infraestrutura", text: "Mapeamento físico-lógico para computação massiva e aceleração via tensores.", link: "https://www.nvidia.com/" },
+                    { title: "AI Index Report 2025", source: "Stanford HAI", type: "Acadêmico", text: "Oitava edição do relatório mais abrangente sobre IA: investimentos em alta histórica, custos de inferência, hardware e governança responsável.", link: "https://hai.stanford.edu/ai-index/2025-ai-index-report" },
+                    { title: "ML Papers & Benchmarks", source: "Papers With Code", type: "Base", text: "Repositório aberto que rastreia artigos científicos de ML com código reproduzível e benchmarks de estado da arte.", link: "https://paperswithcode.com/" }
+                ]
+            },
+            dados: {
+                title: "Ciência de Dados (Data Science)",
+                subtitle: "Transformação de grandes volumes de dados brutos em inteligência estratégica, relatórios preditivos e decisões analíticas.",
+                roadmap: {
+                    iniciante: "Domínio avançado de consultas estruturadas SQL, Python analítico intermediário, Estatística inferencial básica e engenharia de relatórios dinâmicos avançados com tratamento de dados, fórmulas DAX estruturadas e Row-Level Security (RLS) no Power BI.",
+                    junior: "Limpeza, estruturação e transformação de dados em grande escala (Data Wrangling), Storytelling corporativo de dados, consumo de Data Lakes organizados e análises exploratórias completas focadas em KPIs de eficiência de negócios.",
+                    pleno: "Modelagem estatística preditiva avançada, processamento de dados distribuídos em ecossistemas de Big Data (Apache Spark, Hadoop), modelagem estrutural em Cloud Data Warehouses e planejamento analítico de testes A/B.",
+                    senior: "Estratégia executiva global de Data Governance, engenharia estrutural de dados descentralizados modernos (Data Mesh), arquitetura corporativa em nuvem para dados massivos e tradução direta de métricas cruas em OKRs corporativos de alta liderança."
+                },
+                timeEstimates: ["~4–6 meses", "~8–10 meses", "~12–16 meses", "~18–24 meses"],
+                tools: {
+                    iniciante: ["SQL","Power BI","Excel","Python","DAX"],
+                    junior: ["Pandas","Tableau","dbt","Jupyter","Looker"],
+                    pleno: ["Apache Spark","Airflow","Snowflake","BigQuery","PySpark"],
+                    senior: ["Databricks","Delta Lake","Data Mesh","DBT Cloud","Kafka"]
+                },
+                certifications: [
+                    { name: "Microsoft PL-300 (Power BI Data Analyst)", org: "Microsoft" },
+                    { name: "Google Professional Data Engineer", org: "Google Cloud" },
+                    { name: "Databricks Certified Associate Developer", org: "Databricks" },
+                    { name: "dbt Certified Analytics Engineer", org: "dbt Labs" }
+                ],
+                salaries: { nordeste: [3800, 7500, 14000], sudeste: [5500, 11000, 20000], global: [3500, 7000, 13000] },
+                references: [
+                    { title: "Diretor de TI (CBO 123605)", source: "Salario.com.br", type: "Oficial", text: "Estatísticas reais de remuneração, teto salarial e médias contratuais de lideranças de tecnologia sob o regime CLT no Brasil.", link: "https://www.salario.com.br/profissao/diretor-de-tecnologia-da-informacao-cbo-123605/" },
+                    { title: "Data Scientist Evolution", source: "Harvard Business Review", type: "Artigo", text: "A redefinição do papel analítico de dados focado em retorno corporativo real.", link: "https://hbr.org/" },
+                    { title: "Advanced DAX & RLS Manual", source: "Microsoft Learn", type: "Documentação", text: "Diretrizes técnicas para otimização de queries DAX e segurança granular de dados ao nível de linha.", link: "https://learn.microsoft.com/" },
+                    { title: "Data Academy Report", source: "DataCamp Portal", type: "Métrica", text: "Pesquisa de mercado apontando as habilidades em SQL e Python como fundamentais para a carreira.", link: "https://www.datacamp.com/" },
+                    { title: "Apache Spark Systems", source: "Apache Foundation", type: "Base", text: "Documentação da arquitetura in-memory para processamento de datasets massivos.", link: "https://spark.apache.org/" },
+                    { title: "Magic Quadrant for BI", source: "Gartner", type: "Tendência", text: "Análise mercadológica das ferramentas líderes de inteligência de negócios globais.", link: "https://www.gartner.com/" },
+                    { title: "Data Mesh Principles", source: "O'Reilly Media", type: "Conceito", text: "Tratamento de dados como produto distribuído por domínios em vez de barreiras monolíticas.", link: "https://www.oreilly.com/" },
+                    { title: "Wrangling Methodologies", source: "KDnuggets", type: "Diretriz", text: "Técnicas de engenharia para higienização, mapeamento e enriquecimento de bases brutas.", link: "https://www.kdnuggets.com/" },
+                    { title: "Value of Data Analytics", source: "McKinsey Company", type: "Estudo", text: "Relatório de impacto comprovando o aumento de margem de lucro em empresas data-driven.", link: "https://www.mckinsey.com/" },
+                    { title: "Cloud Data Architecture", source: "Snowflake Inc", type: "Infraestrutura", text: "Modelos modernos de storage e computação isolados para consultas relacionais massivas.", link: "https://www.snowflake.com/" },
+                    { title: "State of Data + AI", source: "Databricks", type: "Relatório", text: "Análise de 10.000 organizações sobre adoção de GenAI, implantação de modelos ML em produção e estratégias de Data Intelligence.", link: "https://www.databricks.com/discover/state-of-data-ai" },
+                    { title: "Analytics Engineering Guide", source: "dbt Labs", type: "Diretriz", text: "Referência prática do movimento de analytics engineering: transformações SQL modulares, testes automatizados e documentação de dados.", link: "https://www.getdbt.com/" },
+                    { title: "Vagas de TI no Brasil 2025", source: "LinkedIn Jobs BR", type: "Mercado", text: "Plataforma com mais de 10.000 vagas ativas para desenvolvedores e analistas de dados, usada como base para estimativas de demanda no comparativo de áreas.", link: "https://br.linkedin.com/jobs/desenvolvedor-de-software-vagas" }
+                ]
+            },
+            cyber: {
+                title: "Segurança da Informação",
+                subtitle: "Defesa ativa de perímetros digitais corporativos, testes avançados de intrusão e arquitetura criptográfica robusta.",
+                roadmap: {
+                    iniciante: "Arquitetura estrutural de Redes de Computadores (Modelos de camadas OSI e TCP/IP), administração e comandos nativos em sistemas Linux Unix-like e conceitos de criptografia aplicada.",
+                    junior: "Segurança avançada de perímetros, gerenciamento de Firewalls rígidos, análise ativa de vulnerabilidades web comuns contidas no OWASP Top 10 e execução prática de frameworks estáveis de PenTesting baseados em normas PTES.",
+                    pleno: "Hacking Ético completo em ecossistemas Web e Mobile, engenharia reversa de softwares maliciosos e binários complexos, automação segura de esteiras de código contínuo (DevSecOps) e centralização defensiva de logs em SIEM.",
+                    senior: "Arquitetura global corporativa de Confiança Zero (Zero Trust), modelagem complexa e preditiva de ameaças internacionais avançadas, auditoria e governança estrita de conformidade legal (ISO 27001, LGPD) e comando estratégico de operações Red/Blue Teams."
+                },
+                timeEstimates: ["~5–7 meses", "~10–14 meses", "~14–20 meses", "~24–36 meses"],
+                tools: {
+                    iniciante: ["Linux","Wireshark","Nmap","VirtualBox","OpenSSL"],
+                    junior: ["Burp Suite","Metasploit","OWASP ZAP","Kali Linux","Nessus"],
+                    pleno: ["Splunk","ELK Stack","Ghidra","IDA Pro","SIEM"],
+                    senior: ["CrowdStrike","Azure Sentinel","Zero Trust Platforms","Chronicle","Red Team Frameworks"]
+                },
+                certifications: [
+                    { name: "CompTIA Security+", org: "CompTIA" },
+                    { name: "CEH — Certified Ethical Hacker", org: "EC-Council" },
+                    { name: "OSCP — Offensive Security Certified", org: "OffSec" },
+                    { name: "CISSP", org: "ISC2" }
+                ],
+                salaries: { nordeste: [3800, 7800, 14500], sudeste: [5500, 11000, 21000], global: [3500, 7500, 14000] },
+                references: [
+                    { title: "Diretor de TI (CBO 123605)", source: "Salario.com.br", type: "Oficial", text: "Estatísticas reais de remuneração, teto salarial e médias contratuais de lideranças de tecnologia sob o regime CLT no Brasil.", link: "https://www.salario.com.br/profissao/diretor-de-tecnologia-da-informacao-cbo-123605/" },
+                    { title: "OWASP Top 10 App Sec", source: "OWASP Org", type: "Normativa", text: "O guia mestre mundial indicando as vulnerabilidades de código mais críticas exploradas na internet.", link: "https://owasp.org/" },
+                    { title: "PenTesting Standard (PTES)", source: "PTES Council", type: "Diretriz", text: "Definição estrita das etapas necessárias para a execução de auditorias e hacking ético de alto nível.", link: "http://www.pentest-standard.org/" },
+                    { title: "Workforce Study Index", source: "ISC² Global", type: "Métrica", text: "Relatório anual de escassez de talentos técnicos de segurança e certificações requisitadas.", link: "https://www.isc2.org/" },
+                    { title: "Zero Trust Architecture", source: "Gartner Research", type: "Tendência", text: "Modelos corporativos que eliminam a confiança implícita no perímetro interno.", link: "https://www.gartner.com/" },
+                    { title: "NIST Framework 2.0", source: "NIST Gov", type: "Padrão", text: "Estruturação governamental americana para identificar, proteger, detetar, responder e recuperar de incidentes.", link: "https://www.nist.gov/" },
+                    { title: "Modern Threat Landscapes", source: "Microsoft Security", type: "Relatório", text: "Mapeamento em larga escala de campanhas de ransomware, phishing automatizado por IA e engenharia social.", link: "https://www.microsoft.com/en-us/security" },
+                    { title: "Core PenTesting Path", source: "SANS Institute", type: "Diretriz", text: "Curadoria educacional de técnicas de forense computacional e resposta ativa a incidentes.", link: "https://www.sans.org/" },
+                    { title: "Top Vulnerabilities", source: "HackerOne Portal", type: "Análise", text: "Estatísticas reais vindas de programas de Bug Bounty corporativos internacionais.", link: "https://www.hackerone.com/" },
+                    { title: "Performance Defense", source: "CISA Agency", type: "Relatório", text: "Diretrizes práticas de infraestruturas críticas e segurança industrial defensiva.", link: "https://www.cisa.gov/" },
+                    { title: "Data Breach Investigations 2025", source: "Verizon DBIR", type: "Análise", text: "18ª edição com 22.052 incidentes reais: ransomware em 44% das brechas, credenciais roubadas como vetor dominante e terceiros em 30% dos ataques.", link: "https://www.verizon.com/business/resources/reports/dbir/" },
+                    { title: "Cybersecurity Workforce Study 2025", source: "ISC2 Research", type: "Métrica", text: "Estudo com 16.029 profissionais: habilidades críticas superam headcount como prioridade, e 88% das equipes sofreram consequências por lacuna técnica.", link: "https://www.isc2.org/Insights/2025/12/2025-ISC2-Cybersecurity-Workforce-Study" },
+                    { title: "Déficit de 140 mil em Cibersegurança", source: "IDC Brasil", type: "Mercado", text: "Projeção da IDC de déficit de 140 mil profissionais de cibersegurança no Brasil até 2025, causado pela digitalização acelerada e aumento da complexidade dos ataques.", link: "https://ipnews.com.br/brasil-abrira-140-mil-vagas-para-profissionais-de-seguranca-cibernetica-ate-2025-estima-idc/" },
+                    { title: "Brasil precisa de 750 mil especialistas", source: "Fortinet", type: "Mercado", text: "Levantamento aponta que o Brasil necessita de ~750 mil especialistas em cibersegurança, reflexo de um déficit global de 4 milhões de vagas.", link: "https://canaltech.com.br/mercado/brasil-precisa-de-750-mil-especialistas-em-ciberseguranca-aponta-estudo/" }
+                ]
+            },
+            redes: {
+                title: "Cloud & Redes de Computadores",
+                subtitle: "Orquestração global de infraestruturas resilientes em nuvem pública/híbrida e roteamento corporativo estruturado.",
+                roadmap: {
+                    iniciante: "Arquitetura de sub-redes lógicas (VLSM), protocolos de roteamento estático/dinâmico, administração e gerenciamento de permissões internas em terminais Linux e conceitos essenciais de virtualização.",
+                    junior: "Administração e provisionamento estável de servidores de produção Linux, automação via Shell Scripting avançado para rotinas operacionais e obtenção de certificações base de provedores de Nuvem (AWS Certified Cloud Practitioner / Azure Fundamentals).",
+                    pleno: "Infraestrutura corporativa declarada como Código (IaC via Terraform/Ansible), orquestração e modularização estável de containers (Docker, clusters Kubernetes), gerenciamento de redes virtuais complexas (VPCs, VPNs, DNS distribuídos) e CI/CD.",
+                    senior: "Design estratégico e implantação de nuvens híbridas globais tolerantes a desastres (Disaster Recovery e alta redundância ativa), arquitetura financeira otimizada de recursos em nuvem em escala multinacional (FinOps) e governança em telecomunicações."
+                },
+                timeEstimates: ["~4–6 meses", "~8–12 meses", "~12–18 meses", "~18–24 meses"],
+                tools: {
+                    iniciante: ["Linux","Bash","GNS3","Cisco Packet Tracer","VirtualBox"],
+                    junior: ["AWS CLI","Azure Portal","Shell Scripting","Ansible","Nginx"],
+                    pleno: ["Terraform","Docker","Kubernetes","Prometheus","Grafana"],
+                    senior: ["AWS/Azure/GCP","Istio","ArgoCD","FinOps Tools","Pulumi"]
+                },
+                certifications: [
+                    { name: "AWS Solutions Architect Associate", org: "Amazon" },
+                    { name: "CKA — Certified Kubernetes Administrator", org: "CNCF" },
+                    { name: "HashiCorp Terraform Associate", org: "HashiCorp" },
+                    { name: "Cisco CCNA", org: "Cisco" }
+                ],
+                salaries: { nordeste: [3500, 7200, 13500], sudeste: [5000, 10500, 19000], global: [3200, 6500, 12000] },
+                references: [
+                    { title: "Diretor de TI (CBO 123605)", source: "Salario.com.br", type: "Oficial", text: "Estatísticas reais de remuneração, teto salarial e médias contratuais de lideranças de tecnologia sob o regime CLT no Brasil.", link: "https://www.salario.com.br/profissao/diretor-de-tecnologia-da-informacao-cbo-123605/" },
+                    { title: "Cloud Native Landscape", source: "CNCF Foundation", type: "Mapped", text: "O ecossistema oficial catalogando ferramentas de orquestração de microsserviços.", link: "https://landscape.cncf.io/" },
+                    { title: "IaC via Terraform", source: "HashiCorp Docs", type: "Diretriz", text: "Guias práticos de engenharia declarativa para automação multicloud imutável.", link: "https://www.hashicorp.com/" },
+                    { title: "Core Cloud Architecture", source: "Amazon Web Services", type: "Base", text: "O framework de boa arquitetura corporativa focado em alta tolerância a falhas.", link: "https://aws.amazon.com/" },
+                    { title: "Kubernetes Guides", source: "Linux Foundation", type: "Documentação", text: "Padrões de design lógico para deploy, escalonamento automático e malhas de serviços.", link: "https://kubernetes.io/" },
+                    { title: "State of DevOps DORA", source: "Google Cloud", type: "Análise", text: "Métricas científicas correlacionando a velocidade de deploy com a estabilidade de infraestruturas.", link: "https://cloud.google.com/devops" },
+                    { title: "NetAcad Routing", source: "Cisco Academy", type: "Diretriz", text: "Trilhas de certificação e engenharia estrutural de protocolos lógicos distribuídos (OSPF/BGP).", link: "https://www.netacad.com/" },
+                    { title: "Magic Quadrant for Cloud", source: "Gartner", type: "Tendência", text: "Avaliação estratégica dos provedores líderes de computação em nuvem (IaaS/PaaS).", link: "https://www.gartner.com/" },
+                    { title: "Cloud Systems Review", source: "InfoQ Portal", type: "Notícia", text: "Discussões de arquitetura técnica sobre serverless, edge computing e arquiteturas híbridas.", link: "https://www.infoq.com/" },
+                    { title: "Architecture Patterns", source: "O'Reilly Media", type: "Conceito", text: "Estratégias para migração de dados e prevenção de pontos únicos de falha.", link: "https://www.oreilly.com/" },
+                    { title: "State of the Cloud 2025", source: "Flexera", type: "Análise", text: "14ª edição com 759 decisores: 84% lutam com custos de nuvem, 70% adotam estratégia híbrida e FinOps cresce como disciplina essencial.", link: "https://info.flexera.com/CM-REPORT-State-of-the-Cloud" },
+                    { title: "FinOps Framework", source: "FinOps Foundation", type: "Diretriz", text: "Padrões e práticas de otimização financeira de nuvem — cobrindo engajamento de equipes, estrutura de custos e governança de gastos em escala.", link: "https://www.finops.org/" }
+                ]
+            }
+        };
+
+        let salaryChartInstance = null;
+
+        function initCharts() {
+            const ctxSalary = document.getElementById('salaryChart').getContext('2d');
+            salaryChartInstance = new Chart(ctxSalary, {
+                type: 'bar',
+                data: {
+                    labels: ['Júnior', 'Pleno', 'Sênior'],
+                    datasets: [{
+                        label: 'Faixa Média de Remuneração',
+                        data: dataMaster[activeCategory].salaries[activeRegion],
+                        backgroundColor: '#c8acdf',
+                        borderRadius: 8,
+                        barThickness: 32
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            grid: { color: 'rgba(226, 232, 240, 0.03)' },
+                            ticks: {
+                                color: '#cbd5e1', font: { size: 11, weight: '500' },
+                                callback: function(value) { return (activeRegion === 'global' ? 'USD ' : 'R$ ') + value/1000 + 'k'; }
+                            }
+                        },
+                        x: { grid: { display: false }, ticks: { color: '#f8fafc', font: { weight: '600' } } }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        function renderTools(categoryKey) {
+            const d = dataMaster[categoryKey];
+            const phases = ['iniciante','junior','pleno','senior'];
+            phases.forEach(phase => {
+                const el = document.getElementById(`tools-${phase}`);
+                if (!el) return;
+                el.innerHTML = d.tools[phase].map(t => `<span class="tool-chip">${t}</span>`).join('');
+            });
+        }
+
+        function renderTimeEstimates(categoryKey) {
+            const d = dataMaster[categoryKey];
+            const phases = ['iniciante','junior','pleno','senior'];
+            phases.forEach((phase, i) => {
+                const el = document.getElementById(`time-${phase}`);
+                if (el) el.innerText = d.timeEstimates[i];
+            });
+        }
+
+        function renderCertifications(categoryKey) {
+            const certs = dataMaster[categoryKey].certifications;
+            const list = document.getElementById('certifications-list');
+            if (!list) return;
+            list.innerHTML = certs.map(c => `
+                <div class="flex items-start gap-3 py-2 border-b border-slate-800/60 last:border-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-base-accent-2 mt-1.5 flex-shrink-0"></div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-100 leading-snug">${c.name}</p>
+                        <p class="text-[10px] text-slate-500 font-medium mt-0.5">${c.org}</p>
+                    </div>
+                </div>`).join('');
+        }
+
+        function renderReferences(categoryKey) {
+            const track = document.getElementById('references-track');
+            track.innerHTML = '';
+            dataMaster[categoryKey].references.forEach(ref => {
+                const card = document.createElement('div');
+                card.className = "min-w-[280px] sm:min-w-[320px] bg-base-card border border-slate-800 rounded-2xl p-6 shadow-md hover:shadow-2xl hover:shadow-[#c8acdf]/10 transition-all flex flex-col justify-between snap-start";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-base-accent-2 font-extrabold text-base tracking-tight truncate">${ref.title}</span>
+                        </div>
+                        <div class="flex items-center gap-2 mt-1 mb-4">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">${ref.source}</span>
+                            <span class="text-[9px] font-extrabold bg-[#c8acdf]/10 text-base-accent-2 px-2 py-0.5 rounded-md uppercase tracking-wider">${ref.type}</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed font-medium">${ref.text}</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800">
+                        <a href="${ref.link}" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-base-accent-2 hover:text-[#e2e8f0] transition-colors group">
+                            Acessar Referência Oficial
+                            <svg class="w-3.5 h-3.5 transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </a>
+                    </div>`;
+                track.appendChild(card);
+            });
+        }
+
+        function scrollCarousel(direction) {
+            const track = document.getElementById('references-track');
+            const firstChild = track.querySelector('div');
+            if (firstChild) track.scrollLeft += direction * (firstChild.offsetWidth + 24);
+        }
+
+        function updateCharts() {
+            if (!salaryChartInstance) return;
+            const currentData = dataMaster[activeCategory];
+            salaryChartInstance.data.labels = ['Júnior', 'Pleno', 'Sênior'];
+            salaryChartInstance.data.datasets[0].data = currentData.salaries[activeRegion];
+            const subtitle = document.getElementById('salary-subtitle');
+            if (subtitle) subtitle.innerText = activeRegion === 'global'
+                ? 'Média salarial estimada por nível de senioridade (USD/mês)'
+                : 'Média salarial estimada por nível de senioridade (R$/mês)';
+            salaryChartInstance.options.scales.y.ticks.callback = function(value) {
+                return (activeRegion === 'global' ? 'USD ' : 'R$ ') + value/1000 + 'k';
+            };
+            if (activeRegion === 'global') salaryChartInstance.data.datasets[0].backgroundColor = '#433d8b';
+            else if (activeRegion === 'nordeste') salaryChartInstance.data.datasets[0].backgroundColor = '#a78bfa';
+            else salaryChartInstance.data.datasets[0].backgroundColor = '#c8acdf';
+            salaryChartInstance.update();
+        }
+
+        function switchTab(categoryKey) {
+            activeCategory = categoryKey;
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('tab-active'));
+            document.getElementById(`tab-${categoryKey}`).classList.add('tab-active');
+
+            const content = dataMaster[categoryKey];
+
+            // Fade animation
+            const card = document.getElementById('roadmap-card');
+            card.classList.remove('tab-fade');
+            void card.offsetWidth; // reflow
+            card.classList.add('tab-fade');
+
+            document.getElementById('area-title').innerText = content.title;
+            document.getElementById('area-subtitle').innerText = content.subtitle;
+            document.getElementById('rm-iniciante').innerText = content.roadmap.iniciante;
+            document.getElementById('rm-junior').innerText = content.roadmap.junior;
+            document.getElementById('rm-pleno').innerText = content.roadmap.pleno;
+            document.getElementById('rm-senior').innerText = content.roadmap.senior;
+
+            renderTimeEstimates(categoryKey);
+            renderTools(categoryKey);
+            renderCertifications(categoryKey);
+            updateCharts();
+            renderReferences(categoryKey);
+        }
+
+        function switchRegion(regionKey) {
+            activeRegion = regionKey;
+            document.querySelectorAll('.region-btn').forEach(btn => btn.classList.remove('region-active'));
+            document.getElementById(`reg-${regionKey}`).classList.add('region-active');
+            updateCharts();
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('icon-open');
+            const iconClose = document.getElementById('icon-close');
+            const isHidden = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', !isHidden);
+            iconOpen.classList.toggle('hidden', isHidden);
+            iconClose.classList.toggle('hidden', !isHidden);
+        }
+
+        function navScrollTo(id, event) {
+            if (event) event.preventDefault();
+            const el = document.getElementById(id);
+            if (!el) return;
+            const headerH = document.querySelector('header').offsetHeight;
+            const top = el.getBoundingClientRect().top + window.scrollY - headerH - 8;
+            window.scrollTo({ top, behavior: 'smooth' });
+        }
+
+        window.onload = function() {
+            initCharts();
+            switchTab('software');
+        };
+    </script>
+</body>
+</html>
