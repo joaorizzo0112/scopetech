@@ -126,5 +126,5 @@ Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para ma
 ---
 
 <div align="center">
-  <sub>Desenvolvido com 💜 por João Summers · Edição 2026</sub>
+  <sub>Desenvolvido por João Summers · Edição 2026</sub>
 </div>
