@@ -106,7 +106,6 @@ scopetech/
 - [x] Responsividade mobile
 - [ ] Modo claro / escuro
 - [ ] Filtro por nível de senioridade no comparativo
-- [ ] Versão em inglês
 
 ---
 
